@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Usuários</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<input 
+    type="text" 
+    id="searchInput" 
+    class="form-control mb-3" 
+    placeholder="Buscar usuário por nome..."
+>
+    <nav class="navbar navbar-dark bg-dark mb-4">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">Sistema de Gerenciamento de Usuários</span>
+            <span class="navbar-text text-muted">Dashboard profissional em tempo real</span>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        <div class="row mb-3">
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 text-center">
+                    <h4 id="totalUsers">0</h4>
+                    <small>Total de Usuários</small>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 text-center">
+                    <h4 id="lastUser">-</h4>
+                    <small>Último cadastro</small>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 text-center">
+                    <h4 id="averageAge">-</h4>
+                    <small>Média de idade</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Cadastrar Novo Usuário</h5>
+                    </div>
+                    <div class="card-body">
+                        <form method="POST" action="/users/add">
+                            <div class="mb-3">
+                                <input name="name" class="form-control" placeholder="Nome completo" required>
+                            </div>
+                            <div class="mb-3">
+                                <input name="age" type="number" class="form-control" placeholder="Idade" required>
+                            </div>
+                            <div class="mb-3">
+                                <input name="email" type="email" class="form-control" placeholder="Email" required>
+                            </div>
+                            <div class="mb-3">
+                                <input name="phone" class="form-control" placeholder="Telefone">
+                            </div>
+                            <div class="mb-3">
+                                <input name="city" class="form-control" placeholder="Cidade">
+                            </div>
+                            <div class="mb-3">
+                                <input name="job" class="form-control" placeholder="Profissão">
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Cadastrar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5>Lista de Usuários</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped" id="userTable">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Idade</th>
+                                    <th>Email</th>
+                                    <th>Telefone</th>
+                                    <th>Cidade</th>
+                                    <th>Profissão</th>
+                                    <th>Data de Cadastro</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Usuários serão inseridos aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div class="modal fade" id="editModal" tabindex="-1" aria-labelledby="editModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editModalLabel">Editar Usuário</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editForm" method="POST" action="/users/edit">
+                        <input type="hidden" name="index" id="editIndex">
+                        <div class="mb-3">
+                            <input name="name" id="editName" class="form-control" placeholder="Nome completo" required>
+                        </div>
+                        <div class="mb-3">
+                            <input name="age" id="editAge" type="number" class="form-control" placeholder="Idade" required>
+                        </div>
+                        <div class="mb-3">
+                            <input name="email" id="editEmail" type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input name="phone" id="editPhone" class="form-control" placeholder="Telefone">
+                        </div>
+                        <div class="mb-3">
+                            <input name="city" id="editCity" class="form-control" placeholder="Cidade">
+                        </div>
+                        <div class="mb-3">
+                            <input name="job" id="editJob" class="form-control" placeholder="Profissão">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    function loadUsers() {
+        fetch("/users")
+        .then(res => res.json())
+        .then(data => {
+            const tbody = document.querySelector("#userTable tbody");
+            tbody.innerHTML = "";
+            document.getElementById("totalUsers").textContent = data.length;
+
+            const ages = data.map(user => Number(user.age) || 0);
+            const average = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : '-';
+            document.getElementById("averageAge").textContent = average;
+
+            if (data.length) {
+                const lastUser = data[data.length - 1];
+                const date = lastUser.createdAt ? new Date(lastUser.createdAt).toLocaleDateString('pt-BR') : '-';
+                document.getElementById("lastUser").textContent = date;
+            } else {
+                document.getElementById("lastUser").textContent = '-';
+            }
+
+            data.forEach((user, index) => {
+              if (data.length === 0) {
+    tbody.innerHTML = `
+        <tr>
+            <td colspan="8" class="text-center text-muted">
+                Nenhum usuário cadastrado
+            </td>
+        </tr>
+    `;
+}
+                const tr = document.createElement("tr");
+
+                const createdAt = user.createdAt ? new Date(user.createdAt).toLocaleDateString('pt-BR') : 'N/A';
+
+                tr.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.age}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td>${user.city}</td>
+                    <td>${user.job}</td>
+                    <td>${createdAt}</td>
+                    <td>
+                        <button class="btn btn-primary btn-sm me-2" onclick="editUser(${index})">Editar</button>
+                        <form method="POST" action="/users/delete" style="display:inline;">
+                            <input type="hidden" name="index" value="${index}">
+                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
+                        </form>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        });
+    }
+
+    function editUser(index) {
+        fetch("/users")
+        .then(res => res.json())
+        .then(data => {
+            const user = data[index];
+            if (user) {
+                document.getElementById('editIndex').value = index;
+                document.getElementById('editName').value = user.name;
+                document.getElementById('editAge').value = user.age;
+                document.getElementById('editEmail').value = user.email;
+                document.getElementById('editPhone').value = user.phone;
+                document.getElementById('editCity').value = user.city;
+                document.getElementById('editJob').value = user.job;
+
+                const modal = new bootstrap.Modal(document.getElementById('editModal'));
+                modal.show();
+            }
+        });
+    }
+
+    loadUsers();
+
+    document.querySelector("form").addEventListener("submit", () => {
+        setTimeout(loadUsers, 300);
+    });
+   const form = document.querySelector("form");
+
+form.addEventListener("submit", () => {
+    setTimeout(() => {
+        alert("Usuário cadastrado com sucesso!");
+        loadUsers();
+    }, 300);
+});
+    </script>
+</body>
+</html>
