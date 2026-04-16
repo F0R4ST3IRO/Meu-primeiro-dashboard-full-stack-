@@ -64,42 +64,5 @@ router.post("/delete", (req, res) => {
     }
     res.redirect("/");
 });
-document.getElementById("searchInput").addEventListener("input", function () {
-    const value = this.value.toLowerCase();
 
-    fetch("/users")
-    .then(res => res.json())
-    .then(data => {
-        const filtered = data.filter(user =>
-            user.name.toLowerCase().includes(value)
-        );
-
-        renderTable(filtered);
-    });
-});
-
-function renderTable(data) {
-    const tbody = document.querySelector("#userTable tbody");
-    tbody.innerHTML = "";
-
-    data.forEach((user, index) => {
-        const tr = document.createElement("tr");
-
-        const createdAt = user.createdAt 
-            ? new Date(user.createdAt).toLocaleDateString('pt-BR') 
-            : 'N/A';
-
-        tr.innerHTML = `
-            <td>${user.name}</td>
-            <td>${user.age}</td>
-            <td>${user.email}</td>
-            <td>${user.phone}</td>
-            <td>${user.city}</td>
-            <td>${user.job}</td>
-            <td>${createdAt}</td>
-        `;
-
-        tbody.appendChild(tr);
-    });
-}
 module.exports = router;
