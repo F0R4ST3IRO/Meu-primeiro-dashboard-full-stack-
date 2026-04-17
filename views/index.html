@@ -8,94 +8,145 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<input 
-    type="text" 
-    id="searchInput" 
-    class="form-control mb-3" 
-    placeholder="Buscar usuário por nome..."
->
-    <nav class="navbar navbar-dark bg-dark mb-4">
+    <nav class="navbar navbar-dark bg-dark sticky-top mb-5">
         <div class="container-fluid">
-            <span class="navbar-brand mb-0 h1">Sistema de Gerenciamento de Usuários</span>
-            <span class="navbar-text text-muted">Dashboard profissional em tempo real</span>
+            <span class="navbar-brand mb-0 h1">📊 Sistema de Gerenciamento de Usuários</span>
+            <div class="d-flex align-items-center">
+                <span class="navbar-text text-muted me-4">👋 Bem-vindo, Gestor</span>
+                <form method="POST" action="/logout" class="d-inline">
+                    <button type="submit" class="btn btn-outline-light btn-sm">Sair</button>
+                </form>
+            </div>
         </div>
     </nav>
-    <div class="container mt-4">
-        <div class="row mb-3">
-            <div class="col-md-4 mb-3">
-                <div class="card p-3 text-center">
+
+    <div class="container">
+        <div class="mb-4">
+            <input 
+                type="search" 
+                id="searchInput" 
+                class="form-control" 
+                placeholder="🔍 Buscar por nome, email, telefone, cidade ou profissão..."
+            >
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card p-4 text-center">
                     <h4 id="totalUsers">0</h4>
-                    <small>Total de Usuários</small>
+                    <span class="stats-label">Total de Usuários</span>
                 </div>
             </div>
-            <div class="col-md-4 mb-3">
-                <div class="card p-3 text-center">
-                    <h4 id="lastUser">-</h4>
-                    <small>Último cadastro</small>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card p-4 text-center">
+                    <h4 id="totalRecords">0</h4>
+                    <span class="stats-label">Total de Cadastros</span>
                 </div>
             </div>
-            <div class="col-md-4 mb-3">
-                <div class="card p-3 text-center">
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card p-4 text-center">
+                    <h4 id="archivedUsers">0</h4>
+                    <span class="stats-label">Cadastros Arquivados</span>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card p-4 text-center">
                     <h4 id="averageAge">-</h4>
-                    <small>Média de idade</small>
+                    <span class="stats-label">Média de idade</span>
                 </div>
             </div>
         </div>
 
         <div class="row">
-            <div class="col-md-4">
+            <div class="col-lg-4">
                 <div class="card">
                     <div class="card-header">
-                        <h5>Cadastrar Novo Usuário</h5>
+                        <h5>📝 Cadastrar Novo Usuário</h5>
                     </div>
                     <div class="card-body">
-                        <form method="POST" action="/users/add">
+                        <form id="addForm">
                             <div class="mb-3">
-                                <input name="name" class="form-control" placeholder="Nome completo" required>
+                                <label for="addName" class="form-label">Nome Completo</label>
+                                <input id="addName" class="form-control" placeholder="Ex: João Silva" required>
                             </div>
                             <div class="mb-3">
-                                <input name="age" type="number" class="form-control" placeholder="Idade" required>
+                                <label for="addAge" class="form-label">Idade</label>
+                                <input id="addAge" type="number" class="form-control" placeholder="Ex: 30" required>
                             </div>
                             <div class="mb-3">
-                                <input name="email" type="email" class="form-control" placeholder="Email" required>
+                                <label for="addEmail" class="form-label">Email</label>
+                                <input id="addEmail" type="email" class="form-control" placeholder="Ex: joao@example.com" required>
                             </div>
                             <div class="mb-3">
-                                <input name="phone" class="form-control" placeholder="Telefone">
+                                <label for="addPhone" class="form-label">Telefone</label>
+                                <input id="addPhone" class="form-control" placeholder="Ex: (11) 98765-4321" required>
                             </div>
                             <div class="mb-3">
-                                <input name="city" class="form-control" placeholder="Cidade">
+                                <label for="addCity" class="form-label">Cidade</label>
+                                <input id="addCity" class="form-control" placeholder="Ex: São Paulo">
                             </div>
                             <div class="mb-3">
-                                <input name="job" class="form-control" placeholder="Profissão">
+                                <label for="addJob" class="form-label">Profissão</label>
+                                <input id="addJob" class="form-control" placeholder="Ex: Desenvolvedor">
                             </div>
-                            <button type="submit" class="btn btn-success w-100">Cadastrar</button>
+                            <button type="submit" class="btn btn-success w-100">✓ Cadastrar Usuário</button>
                         </form>
                     </div>
                 </div>
             </div>
-            <div class="col-md-8">
+            <div class="col-lg-8">
                 <div class="card">
                     <div class="card-header">
-                        <h5>Lista de Usuários</h5>
+                        <h5>👥 Gerenciar Usuários</h5>
                     </div>
                     <div class="card-body">
-                        <table class="table table-striped" id="userTable">
-                            <thead>
-                                <tr>
-                                    <th>Nome</th>
-                                    <th>Idade</th>
-                                    <th>Email</th>
-                                    <th>Telefone</th>
-                                    <th>Cidade</th>
-                                    <th>Profissão</th>
-                                    <th>Data de Cadastro</th>
-                                    <th>Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <!-- Usuários serão inseridos aqui -->
-                            </tbody>
-                        </table>
+                        <ul class="nav nav-tabs mb-3" id="userTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="active-tab" data-bs-toggle="tab" data-bs-target="#activePane" type="button" role="tab" aria-controls="activePane" aria-selected="true">Usuários Ativos</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#historyPane" type="button" role="tab" aria-controls="historyPane" aria-selected="false">Histórico</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="userTabsContent">
+                            <div class="tab-pane fade show active" id="activePane" role="tabpanel" aria-labelledby="active-tab">
+                                <table class="table table-striped" id="userTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>Idade</th>
+                                            <th>Email</th>
+                                            <th>Telefone</th>
+                                            <th>Cidade</th>
+                                            <th>Profissão</th>
+                                            <th>Data de Cadastro</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Usuários serão inseridos aqui -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="tab-pane fade" id="historyPane" role="tabpanel" aria-labelledby="history-tab">
+                                <div class="mb-3 text-muted">Registros excluídos permanecem aqui com motivo e data.</div>
+                                <table class="table table-striped" id="historyTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th>
+                                            <th>Email</th>
+                                            <th>Cidade</th>
+                                            <th>Profissão</th>
+                                            <th>Excluído em</th>
+                                            <th>Motivo da Exclusão</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Histórico será inserido aqui -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -107,31 +158,37 @@
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="editModalLabel">Editar Usuário</h5>
+                    <h5 class="modal-title" id="editModalLabel">✏️ Editar Usuário</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <form id="editForm" method="POST" action="/users/edit">
-                        <input type="hidden" name="index" id="editIndex">
+                    <form id="editForm">
+                        <input type="hidden" id="editId">
                         <div class="mb-3">
-                            <input name="name" id="editName" class="form-control" placeholder="Nome completo" required>
+                            <label for="editName" class="form-label">Nome Completo</label>
+                            <input id="editName" class="form-control" placeholder="Ex: João Silva" required>
                         </div>
                         <div class="mb-3">
-                            <input name="age" id="editAge" type="number" class="form-control" placeholder="Idade" required>
+                            <label for="editAge" class="form-label">Idade</label>
+                            <input id="editAge" type="number" class="form-control" placeholder="Ex: 30" required>
                         </div>
                         <div class="mb-3">
-                            <input name="email" id="editEmail" type="email" class="form-control" placeholder="Email" required>
+                            <label for="editEmail" class="form-label">Email</label>
+                            <input id="editEmail" type="email" class="form-control" placeholder="Ex: joao@example.com" required>
                         </div>
                         <div class="mb-3">
-                            <input name="phone" id="editPhone" class="form-control" placeholder="Telefone">
+                            <label for="editPhone" class="form-label">Telefone</label>
+                            <input id="editPhone" class="form-control" placeholder="Ex: (11) 98765-4321" required>
                         </div>
                         <div class="mb-3">
-                            <input name="city" id="editCity" class="form-control" placeholder="Cidade">
+                            <label for="editCity" class="form-label">Cidade</label>
+                            <input id="editCity" class="form-control" placeholder="Ex: São Paulo">
                         </div>
                         <div class="mb-3">
-                            <input name="job" id="editJob" class="form-control" placeholder="Profissão">
+                            <label for="editJob" class="form-label">Profissão</label>
+                            <input id="editJob" class="form-control" placeholder="Ex: Desenvolvedor">
                         </div>
-                        <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                        <button type="submit" class="btn btn-primary">✓ Salvar Alterações</button>
                     </form>
                 </div>
             </div>
@@ -140,6 +197,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+    let allUsers = [];
+    let allUsersIncludingDeleted = [];
+    let currentFilter = "";
+
     function renderTable(data) {
         const tbody = document.querySelector("#userTable tbody");
         tbody.innerHTML = "";
@@ -153,7 +214,7 @@
             return;
         }
 
-        data.forEach((user, index) => {
+        data.forEach(user => {
             const createdAt = user.createdAt ? new Date(user.createdAt).toLocaleDateString('pt-BR') : 'N/A';
             const tr = document.createElement("tr");
 
@@ -166,11 +227,8 @@
                 <td>${user.job}</td>
                 <td>${createdAt}</td>
                 <td>
-                    <button class="btn btn-primary btn-sm me-2" type="button" onclick="editUser(${index})">Editar</button>
-                    <form method="POST" action="/users/delete" style="display:inline;">
-                        <input type="hidden" name="index" value="${index}">
-                        <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</button>
-                    </form>
+                    <button class="btn btn-primary btn-sm me-2" type="button" onclick="editUser('${user.id}')">Editar</button>
+                    <button class="btn btn-danger btn-sm" type="button" onclick="deleteUser('${user.id}')">Excluir</button>
                 </td>
             `;
 
@@ -178,74 +236,225 @@
         });
     }
 
-    function updateStats(data) {
-        document.getElementById("totalUsers").textContent = data.length;
+    function renderHistory(data) {
+        const tbody = document.querySelector("#historyTable tbody");
+        tbody.innerHTML = "";
 
-        const ages = data.map(user => Number(user.age) || 0);
+        if (data.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-muted">Nenhum registro arquivado</td>
+                </tr>
+            `;
+            return;
+        }
+
+        data.forEach(user => {
+            const deletedAt = user.deletedAt ? new Date(user.deletedAt).toLocaleDateString('pt-BR') : 'N/A';
+            const tr = document.createElement("tr");
+
+            tr.innerHTML = `
+                <td>${user.name}</td>
+                <td>${user.email}</td>
+                <td>${user.city}</td>
+                <td>${user.job}</td>
+                <td>${deletedAt}</td>
+                <td>${user.deleteReason || 'Não informado'}</td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    function updateStats(activeUsers, allUsers) {
+        document.getElementById("totalUsers").textContent = activeUsers.length;
+        document.getElementById("totalRecords").textContent = allUsers.length;
+        document.getElementById("archivedUsers").textContent = allUsers.filter(user => user.deleted).length;
+
+        const ages = activeUsers.map(user => Number(user.age) || 0);
         const average = ages.length ? (ages.reduce((a, b) => a + b, 0) / ages.length).toFixed(1) : '-';
         document.getElementById("averageAge").textContent = average;
+    }
 
-        if (data.length) {
-            const lastUser = data[data.length - 1];
-            const date = lastUser.createdAt ? new Date(lastUser.createdAt).toLocaleDateString('pt-BR') : '-';
-            document.getElementById("lastUser").textContent = date;
-        } else {
-            document.getElementById("lastUser").textContent = '-';
+    function getFilteredUsers() {
+        const query = currentFilter.trim().toLowerCase();
+        const activeUsers = allUsers;
+
+        if (!query) {
+            return activeUsers;
         }
+
+        return activeUsers.filter(user => {
+            return [user.name, user.email, user.phone, user.city, user.job]
+                .some(field => field && field.toLowerCase().includes(query));
+        });
+    }
+
+    function getFilteredDeletedUsers() {
+        const query = currentFilter.trim().toLowerCase();
+        const deletedUsers = allUsersIncludingDeleted.filter(user => user.deleted);
+
+        if (!query) {
+            return deletedUsers;
+        }
+
+        return deletedUsers.filter(user => {
+            return [user.name, user.email, user.phone, user.city, user.job, user.deleteReason]
+                .some(field => field && field.toLowerCase().includes(query));
+        });
+    }
+
+    function renderFiltered() {
+        const activeUsers = allUsers;
+        const filtered = getFilteredUsers();
+        const filteredDeleted = getFilteredDeletedUsers();
+        updateStats(activeUsers, allUsersIncludingDeleted);
+        renderTable(filtered);
+        renderHistory(filteredDeleted);
     }
 
     function loadUsers() {
-        fetch("/users")
-        .then(res => res.json())
-        .then(data => {
-            updateStats(data);
-            renderTable(data);
+        Promise.all([
+            fetch("/users").then(res => res.json()), // Usuários ativos
+            fetch("/users/all").then(res => res.json()) // Todos os usuários
+        ])
+        .then(([activeUsers, allUsersData]) => {
+            allUsers = activeUsers;
+            allUsersIncludingDeleted = allUsersData;
+            renderFiltered();
         })
         .catch(err => console.error(err));
     }
 
-    function editUser(index) {
-        fetch("/users")
-        .then(res => res.json())
-        .then(data => {
-            const user = data[index];
-            if (user) {
-                document.getElementById('editIndex').value = index;
-                document.getElementById('editName').value = user.name;
-                document.getElementById('editAge').value = user.age;
-                document.getElementById('editEmail').value = user.email;
-                document.getElementById('editPhone').value = user.phone;
-                document.getElementById('editCity').value = user.city;
-                document.getElementById('editJob').value = user.job;
+    function editUser(id) {
+        const user = allUsers.find(item => item.id === id);
+        if (!user) {
+            return;
+        }
 
-                const modal = new bootstrap.Modal(document.getElementById('editModal'));
-                modal.show();
+        document.getElementById('editId').value = user.id;
+        document.getElementById('editName').value = user.name;
+        document.getElementById('editAge').value = user.age;
+        document.getElementById('editEmail').value = user.email;
+        document.getElementById('editPhone').value = user.phone;
+        document.getElementById('editCity').value = user.city;
+        document.getElementById('editJob').value = user.job;
+
+        const modal = new bootstrap.Modal(document.getElementById('editModal'));
+        modal.show();
+    }
+
+    function deleteUser(id) {
+        const reason = prompt("Qual o motivo de excluir o cadastro?");
+        if (reason === null) {
+            return;
+        }
+        if (!reason.trim()) {
+            alert("Por favor, informe o motivo da exclusão.");
+            return;
+        }
+
+        if (!confirm("Tem certeza que deseja excluir este cadastro?")) {
+            return;
+        }
+
+        fetch('/users/delete', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams({
+                id: id,
+                reason: reason.trim()
+            })
+        })
+        .then(res => {
+            if (res.ok) {
+                loadUsers(); // Recarregar dados após exclusão
+            } else {
+                alert('Erro ao excluir usuário.');
             }
         })
-        .catch(err => console.error(err));
+        .catch(err => {
+            console.error('Erro:', err);
+            alert('Erro ao excluir usuário.');
+        });
     }
 
-    document.querySelector("form").addEventListener("submit", () => {
-        setTimeout(() => {
-            alert("Usuário cadastrado com sucesso!");
-            loadUsers();
-        }, 300);
+    // Event listeners para formulários
+    document.getElementById('addForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const formData = new URLSearchParams();
+        formData.append('name', document.getElementById('addName').value);
+        formData.append('age', document.getElementById('addAge').value);
+        formData.append('email', document.getElementById('addEmail').value);
+        formData.append('phone', document.getElementById('addPhone').value);
+        formData.append('city', document.getElementById('addCity').value);
+        formData.append('job', document.getElementById('addJob').value);
+
+        fetch('/users/add', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData
+        })
+        .then(res => {
+            if (res.ok) {
+                // Limpar formulário
+                document.getElementById('addForm').reset();
+                loadUsers(); // Recarregar dados após cadastro
+                alert('Usuário cadastrado com sucesso!');
+            } else {
+                alert('Erro ao cadastrar usuário.');
+            }
+        })
+        .catch(err => {
+            console.error('Erro:', err);
+            alert('Erro ao cadastrar usuário.');
+        });
+    });
+
+    document.getElementById('editForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const formData = new URLSearchParams();
+        formData.append('id', document.getElementById('editId').value);
+        formData.append('name', document.getElementById('editName').value);
+        formData.append('age', document.getElementById('editAge').value);
+        formData.append('email', document.getElementById('editEmail').value);
+        formData.append('phone', document.getElementById('editPhone').value);
+        formData.append('city', document.getElementById('editCity').value);
+        formData.append('job', document.getElementById('editJob').value);
+
+        fetch('/users/edit', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData
+        })
+        .then(res => {
+            if (res.ok) {
+                // Fechar modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
+                modal.hide();
+                loadUsers(); // Recarregar dados após edição
+                alert('Usuário atualizado com sucesso!');
+            } else {
+                alert('Erro ao atualizar usuário.');
+            }
+        })
+        .catch(err => {
+            console.error('Erro:', err);
+            alert('Erro ao atualizar usuário.');
+        });
     });
 
     document.getElementById("searchInput").addEventListener("input", function () {
-        const value = this.value.toLowerCase();
-
-        fetch("/users")
-        .then(res => res.json())
-        .then(data => {
-            const filtered = data.filter(user =>
-                user.name.toLowerCase().includes(value)
-            );
-
-            updateStats(filtered);
-            renderTable(filtered);
-        })
-        .catch(err => console.error(err));
+        currentFilter = this.value;
+        renderFiltered();
     });
 
     loadUsers();

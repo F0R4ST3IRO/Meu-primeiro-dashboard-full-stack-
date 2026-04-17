@@ -6,7 +6,9 @@
     "phone": "21982023813",
     "city": "Rio de Janeiro",
     "job": "Dev Júnior",
-    "createdAt": "2026-04-16T17:43:39.623Z"
+    "createdAt": "2026-04-16T17:43:39.623Z",
+    "id": "1776435075258-8ur5tubfygs",
+    "deleted": false
   },
   {
     "name": "Charles Spurgeon",
@@ -15,6 +17,47 @@
     "phone": "21 96383813",
     "city": "Rio de Janeiro",
     "job": "Pastor",
-    "createdAt": "2026-04-16T17:56:54.594Z"
+    "createdAt": "2026-04-16T17:56:54.594Z",
+    "id": "1776435075258-eqeo9hg7tjc",
+    "deleted": false
+  },
+  {
+    "id": "1776435109538-u8oega4cqs",
+    "name": "Alexandre Ataliba",
+    "age": "53",
+    "email": "ale.ataliba@gmail.com",
+    "phone": "21996325740",
+    "city": "Rio de Janeiro",
+    "job": "Securitário",
+    "createdAt": "2026-04-17T14:11:49.538Z",
+    "deleted": true,
+    "deletedAt": "2026-04-17T14:13:42.248Z",
+    "deleteReason": "Não possuo mais interesse"
+  },
+  {
+    "id": "1776435435107-574pgehh6k3",
+    "name": "Gabriel Ataliba",
+    "age": "21",
+    "email": "gabriel.ataliba@outlook.com",
+    "phone": "21982023813",
+    "city": "Rio de Janeiro",
+    "job": "",
+    "createdAt": "2026-04-17T14:17:15.107Z",
+    "deleted": true,
+    "deletedAt": "2026-04-17T14:30:08.882Z",
+    "deleteReason": "cadastro duplicado"
+  },
+  {
+    "id": "1776436763265-6sy58tnrl1y",
+    "name": "Lucilene Ataliba",
+    "age": "45",
+    "email": "lucilene.ataliba@gmail.com",
+    "phone": "21996325750",
+    "city": "Rio de Janeiro",
+    "job": "Costureira",
+    "createdAt": "2026-04-17T14:39:23.265Z",
+    "deleted": false,
+    "deletedAt": null,
+    "deleteReason": null
   }
 ]
